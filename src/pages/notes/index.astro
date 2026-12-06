@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getNotes, formatDate } from '../../lib/content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const notes = await getNotes();
+---
+<Base title="Notes">
+  <h1>Notes</h1>
+  <p class="muted">レンダリング理論を学び、小さく実装して記録した技術メモです。</p>
+  {notes.map((n) => (
+    <a class="list-item" href={`${base}/notes/${n.id}/`}>
+      <span class="date">{formatDate(n.data.date)}</span>
+      <h3>{n.data.title}</h3>
+      <p>{n.data.summary}</p>
+      <div class="tags">{n.data.tags.map((t) => <span class="tag">{t}</span>)}</div>
+    </a>
+  ))}
+</Base>

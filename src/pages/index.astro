@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { SITE } from '../site.config';
+import { getWorks, getNotes, formatDate } from '../lib/content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const works = await getWorks();
+const featured = (works.filter((w) => w.data.featured).length ? works.filter((w) => w.data.featured) : works).slice(0, 3);
+const notes = (await getNotes()).slice(0, 5);
+---
+<Base>
+  <section class="hero">
+    <div class="role">{SITE.role}</div>
+    <h1>{SITE.name}</h1>
+    <p>{SITE.tagline}</p>
+  </section>
+
+  <h2>Featured Works</h2>
+  <div class="grid">
+    {featured.map((w) => <WorkCard work={w} />)}
+  </div>
+  <p><a href={`${base}/works/`}>すべての作品 →</a></p>
+
+  <h2>Latest Notes</h2>
+  {notes.map((n) => (
+    <a class="list-item" href={`${base}/notes/${n.id}/`}>
+      <span class="date">{formatDate(n.data.date)}</span>
+      <h3>{n.data.title}</h3>
+      <p>{n.data.summary}</p>
+    </a>
+  ))}
+  <p><a href={`${base}/notes/`}>すべての技術メモ →</a></p>
+</Base>

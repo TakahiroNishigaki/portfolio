@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { getWorks } from '../../lib/content';
+
+const works = await getWorks();
+const groups = [
+  { key: 'graphics', label: 'Graphics / Shader' },
+  { key: 'pipeline', label: 'Pipeline' },
+  { key: 'tool', label: 'Tools' },
+] as const;
+---
+<Base title="Works">
+  <h1>Works</h1>
+  <p class="muted">各作品は「課題 → 解決 → 結果」の順にまとめています。</p>
+  {groups.map((g) => {
+    const items = works.filter((w) => w.data.category === g.key);
+    return items.length > 0 && (
+      <>
+        <h2>{g.label}</h2>
+        <div class="grid">{items.map((w) => <WorkCard work={w} />)}</div>
+      </>
+    );
+  })}
+</Base>

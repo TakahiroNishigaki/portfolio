@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+---
+<Base title="About">
+  <article class="prose">
+    <h1>About</h1>
+    <p class="muted">{SITE.role}</p>
+
+    <h2>Profile</h2>
+    <p>
+      VFX スタジオでショットアーティストを経て、テクニカルアーティスト（TA）として5年、
+      アセット管理・ルックデブ・パイプラインツールの開発に従事。
+      その後、トレーディングツール（MQL）の開発者として3年間、ツールの企画から販売・運用までを担当。
+      現在はリアルタイムレンダリングとシェーダーを軸に、表現とパイプラインの両方に強い TA を目指しています。
+    </p>
+
+    <h2>Skills</h2>
+    <table>
+      <tr><th>Language</th><td>Python（7年+）, C++, HLSL, MQL4/5</td></tr>
+      <tr><th>Engine / DCC</th><td>Unreal Engine 4/5, Maya</td></tr>
+      <tr><th>Graphics</th><td>PBR, ルックデブ, HDRI, マテリアル / シェーダー</td></tr>
+      <tr><th>Pipeline</th><td>アセット管理ツール, DCC ↔ エンジン連携, 自動化</td></tr>
+      <tr><th>Tools</th><td>Git, RenderDoc, Unreal Insights</td></tr>
+    </table>
+
+    <h2>Learning</h2>
+    <ul>
+      <li>CG-ARTS『コンピュータグラフィックス』を軸にレンダリング理論を学び直し、章ごとに実装して <a href="../notes/">Notes</a> に記録中</li>
+      <li>UE5 の C++ / Render Dependency Graph によるレンダリング拡張</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>
+      {SITE.links.email && <a href={`mailto:${SITE.links.email}`}>{SITE.links.email}</a>}
+      {SITE.links.github && <> / <a href={SITE.links.github}>GitHub</a></>}
+    </p>
+  </article>
+</Base>
